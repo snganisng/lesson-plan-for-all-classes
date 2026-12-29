@@ -64,12 +64,12 @@ h:['1. Learning Objectives / Outcomes','2. Prior Knowledge','3. Teaching Learnin
 lo:'Learning Outcome No.',tea:'Teacher Activities',stu:'Student Activities',grp:'Group Activities',mcq:'Choose the correct answer',sa:'Short answer',la:'Descriptive',ref:'Goals met:  ☐ Yes  ☐ Partly  ☐ No     Participation:  ☐ Good  ☐ Fair',next:'Adjustments for the next class:',s1:'Signature of Teacher',s2:'Signature of Headmaster'}};
 function fill(){var u=parse($('cls').value+$('med').value),v=$('unit').value;$('unit').innerHTML=u.map(function(x,i){return '<option value="'+i+'">'+(i+1)+'. '+esc(x.t)+'</option>'}).join('');$('unit').value=v||0}
 function page(c,d,icons,html){var p=document.createElement('div');p.className='page';p.style.setProperty('--c',c);p.style.setProperty('--d',d);
-p.innerHTML=['left:6px;top:6px','right:6px;top:6px','left:6px;bottom:6px','right:6px;bottom:6px'].map(function(s,i){return '<span class="cn" style="'+s+'">'+icons[i]+'</span>'}).join('')+'<div class="by" style="position:static;text-align:center;margin-bottom:6px;">CREATED BY S.NAGOOR GANI</div><div class="in" contenteditable="true"><div>'+html+'</div></div>';$('pages').appendChild(p);return p}
+p.innerHTML=['left:6px;top:6px','right:6px;top:6px','left:6px;bottom:6px','right:6px;bottom:6px'].map(function(s,i){return '<span class="cn" style="'+s+'">'+icons[i]+'</span>'}).join('')+'<div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:110px;font-weight:900;color:rgba(0,0,0,0.06);letter-spacing:14px;pointer-events:none;z-index:0;white-space:nowrap;user-select:none">SNGANI</div><div class="by" style="position:static;text-align:center;margin-bottom:6px;">CREATED BY S.NAGOOR GANI</div><div class="in" contenteditable="true" style="position:relative;z-index:1"><div>'+html+'</div></div>';$('pages').appendChild(p);return p}
 function fit(p){var i=p.querySelector('.in'),b=i.firstChild,lo=8,hi=17;for(var k=0;k<9;k++){var m=(lo+hi)/2;i.style.fontSize=m+'px';if(b.offsetHeight<=i.clientHeight-6)lo=m;else hi=m}i.style.fontSize=lo+'px'}
 function build(){var cl=$('cls').value,m=$('med').value,n=+$('unit').value,u=parse(cl+m)[n],L=T[m];
 var dt=$('date').value?$('date').value.split('-').reverse().join('-'):'___ / ___ / 2027';
 var lo=u.lo.split(',').map(function(c){return '<div><span class="lo">LO '+c+'</span> – '+LO[c][m=='t'?0:1]+'</div>'}).join('');
-var vals=[dt,cl+' - '+esc($('secn').value),L.sub,n+1,esc(u.t),esc(u.s),esc($('name').value),cl<8?L.term:MN[m][MO[cl][n]-1]];if(cl>7)L=Object.assign({},L,{d:L.d.slice(0,7).concat(m=='t'?'மாதம்':'Month')});
+var vals=[dt,cl,L.sub,n+1,esc(u.t),esc(u.s),esc($('name').value),cl<8?L.term:MN[m][MO[cl][n]-1]];if(cl>7)L=Object.assign({},L,{d:L.d.slice(0,7).concat(m=='t'?'மாதம்':'Month')});
 var icons=u.ic?u.ic.split(' '):ART[cl][n];
 function r(a,b){return '<tr><td>'+L.d[a]+'</td><td>'+vals[a]+'</td><td>'+L.d[b]+'</td><td>'+vals[b]+'</td></tr>'}
 function P(i){return ''}
@@ -85,9 +85,9 @@ function makePdf(){if(!window.html2canvas||!window.jspdf){alert('PDF library did
 var b=$('pdf');b.disabled=true;b.textContent='';$('pages').style.zoom=1;var doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),ps=[].slice.call(document.querySelectorAll('.page'));
 ps.reduce(function(q,p,i){return q.then(function(){return html2canvas(p,{scale:2,backgroundColor:'#fff',useCORS:true}).then(function(c){if(i)doc.addPage();doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)})})},Promise.resolve()).then(function(){doc.save(fname())}).catch(function(){alert('PDF failed. Use Print → Save as PDF.')}).then(function(){b.disabled=false;b.textContent='PDF';zoom()})}
 $('cls').onchange=$('med').onchange=fill;fill();
-['name','secn'].forEach(function(i){try{var v=localStorage.getItem('nol_'+i);if(v)$(i).value=v}catch(e){}});
+['name'].forEach(function(i){try{var v=localStorage.getItem('nol_'+i);if(v)$(i).value=v}catch(e){}});
 var now=new Date();$('date').value=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-$('go').onclick=function(){if(!$('name').value.trim()){$('name').focus();return alert('ஆசிரியர் பெயர் / Enter teacher name')}['name','secn'].forEach(function(i){try{localStorage.setItem('nol_'+i,$(i).value)}catch(e){}});(document.fonts?Promise.all([document.fonts.load("400 14px 'Noto Sans Tamil'",'அ'),document.fonts.load("800 14px 'Noto Sans Tamil'",'அ')]).catch(function(){}):Promise.resolve()).then(build)};
+$('go').onclick=function(){if(!$('name').value.trim()){$('name').focus();return alert('ஆசிரியர் பெயர் / Enter teacher name')}['name'].forEach(function(i){try{localStorage.setItem('nol_'+i,$(i).value)}catch(e){}});(document.fonts?Promise.all([document.fonts.load("400 14px 'Noto Sans Tamil'",'அ'),document.fonts.load("800 14px 'Noto Sans Tamil'",'அ')]).catch(function(){}):Promise.resolve()).then(build)};
 $('back').onclick=function(){$('pages').innerHTML='';$('bar').style.display='none';$('form').style.display='block'};
 $('pdf').onclick=makePdf;$('prn').onclick=function(){window.print()};
 window.onresize=function(){if($('pages').firstChild)zoom()};
