@@ -75,11 +75,9 @@ function r(a,b){return '<tr><td>'+L.d[a]+'</td><td>'+vals[a]+'</td><td>'+L.d[b]+
 function P(i){return ''}
 $('form').style.display='none';$('bar').style.display='flex';$('pages').innerHTML='';
 var p1=page('#7b2ff7','#ff8a00',['','','',''],'<div class="top">'+L.head+'</div>'+($('school').value?'<div style="text-align:center;font-weight:800">'+esc($('school').value)+'</div>':'')+'<div id="ban"></div>'+P(0)+'<table>'+r(0,1)+r(2,7)+r(3,4)+'<tr><td>'+L.d[5]+'</td><td colspan="3">'+vals[5]+'</td></tr><tr><td>'+L.d[6]+'</td><td colspan="3">'+vals[6]+'</td></tr></table>'+P(1)+S(0,L.h[0],ul(u.obj)+'<div class="sub">'+L.lo+':</div>'+lo)+S(1,L.h[1],ul(u.pk))+S(2,L.h[2],ul(u.tlm))+S(3,L.h[3],ul(u.key)));
-p1.querySelector('#ban').appendChild(banner(icons,u.t));
 var p2=page('#0a8f5b','#e6317e',['','','',''],P(2)+S(4,L.h[4],ul(u.intro))+S(5,L.h[5],'<div id="map"></div>')+S(0,L.h[6],'<div class="sub">'+L.tea+'</div>'+ul(u.tea)+'<div class="sub">'+L.stu+'</div>'+ul(u.stu)+'<div class="sub">'+L.grp+'</div>'+ul(u.grp))+S(1,L.h[7],ul(u.con))+S(2,L.h[8],ul(u.life)));
 p2.querySelector('#map').appendChild(mindmap(u.map));
 var p3=page('#e6317e','#1f6fe5',['','','',''],P(3)+S(3,L.h[9],'<div class="sub">'+L.mcq+'</div>'+ul(u.mcq)+'<div class="sub">'+L.sa+'</div>'+ul(u.sa)+'<div class="sub">'+L.la+'</div>'+ul(u.la))+S(4,L.h[10],ul(u.rem))+S(5,L.h[11],ul(u.hw))+P(4)+S(0,L.h[12],'<div style="white-space:pre-wrap">'+L.ref+'</div><div>'+L.next+'</div><div class="line"></div><div class="line"></div>')+'<div class="sign"><span>'+L.s1+'</span><span>'+L.s2+'</span></div><div id="end" style="margin-top:1.5em"></div>');
-p3.querySelector('#end').appendChild(banner(icons.slice().reverse(),m=='t'?'BE HONEST ':'BE CLEVER '));
 [p1,p2,p3].forEach(fit);zoom();window.scrollTo(0,0)}
 function zoom(){$('pages').style.zoom=Math.min(1,(document.documentElement.clientWidth-8)/794)}
 function fname(){return 'NOL_Std'+$('cls').value+'_Unit'+(+$('unit').value+1)+'_'+($('med').value=='t'?'TM':'EM')+'.pdf'}
